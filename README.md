@@ -1,37 +1,117 @@
-# ML Algorithm Lab
+<div align="center">
 
-ML Algorithm Lab is a small educational project with five machine-learning
-algorithms implemented from scratch. It includes a Streamlit dashboard for
-exploring CSV files, training supported models, and reviewing test-set results.
-The custom models are not replaced with scikit-learn estimators.
+# 🧪 ML Algorithm Lab
 
-## Features
+**Five machine-learning algorithms, implemented from scratch — with an interactive dashboard to explore, train, and evaluate them.**
 
-- Upload and preview CSV datasets, including basic descriptive statistics.
-- Select feature columns, a target, a task, an algorithm, and a test-set size.
-- Train a custom model and inspect held-out predictions and evaluation metrics.
-- View regression plots, classification confusion matrices, and available
-  training-loss curves.
-- Reusable regression, classification, and visualization modules.
+![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge)
+![Seaborn](https://img.shields.io/badge/Seaborn-4C72B0?style=for-the-badge)
 
-## Algorithms
+[Features](#-features) •
+[Screenshots](#-screenshots) •
+[Algorithms](#-algorithms) •
+[Installation](#-installation) •
+[Usage](#-launch-the-dashboard) •
+[Tests](#-tests)
 
-- **Linear Regression**: numeric-feature regression using gradient descent.
-- **Logistic Regression**: binary classification using logistic probabilities.
-- **KNN**: numeric-feature classification using scaled Euclidean distance.
-- **Decision Tree**: classification with categorical splits and numeric
-  thresholds, selected using information gain.
-- **Neural Network**: binary classification with one hidden ReLU layer.
+<img src="assets/01-dataset-explorer.png" alt="ML Algorithm Lab dashboard" width="85%">
 
-The current logistic regression and neural network implementations require
-exactly two target classes. KNN and the decision tree can classify more than
-two classes. Linear regression is the only regression model.
+</div>
 
-## Technologies
+---
 
-Python, NumPy, pandas, Matplotlib, Seaborn, and Streamlit.
+## 📖 About
 
-## Project structure
+**ML Algorithm Lab** is a small educational project featuring five machine-learning algorithms built **from scratch** with NumPy. A Streamlit dashboard lets you explore CSV files, train the supported models, and review test-set results.
+
+> 💡 The custom models are **not** replaced with scikit-learn estimators — every algorithm is hand-written.
+
+---
+
+## ✨ Features
+
+| | Feature |
+|---|---|
+| 📂 | **Upload & preview** CSV datasets, with basic descriptive statistics |
+| 🎯 | **Configure** feature columns, target, task type, algorithm, and test-set size |
+| 🏋️ | **Train** a custom model and inspect held-out predictions and evaluation metrics |
+| 📊 | **Visualize** regression plots, classification confusion matrices, and training-loss curves |
+| 🧩 | **Reuse** modular regression, classification, and visualization code |
+
+---
+
+## 📸 Screenshots
+
+### 1️⃣ Dataset Explorer
+Upload a CSV and preview the data instantly.
+
+<p align="center">
+  <img src="assets/01-dataset-explorer.png" alt="CSV preview" width="85%">
+</p>
+
+Get row/column counts, missing values, and descriptive statistics at a glance.
+
+<p align="center">
+  <img src="assets/02-dataset-statistics.png" alt="Dataset statistics" width="85%">
+</p>
+
+### 2️⃣ Model Training
+Pick a target, features, task type, algorithm, and test-set size — then hit **Train and evaluate**.
+
+<p align="center">
+  <img src="assets/03-model-training.png" alt="Model training configuration" width="85%">
+</p>
+
+### 3️⃣ Evaluation
+Review MAE, MSE, RMSE, R², and test-set predictions.
+
+<p align="center">
+  <img src="assets/04-evaluation-metrics.png" alt="Evaluation metrics" width="85%">
+</p>
+
+### 4️⃣ Visual Diagnostics
+Actual-vs-predicted and residual plots show how well the model fits.
+
+<p align="center">
+  <img src="assets/05-regression-plots.png" alt="Actual vs predicted and residual plots" width="85%">
+</p>
+
+The training-loss curve shows gradient descent converging over epochs.
+
+<p align="center">
+  <img src="assets/06-training-loss.png" alt="Training loss curve" width="85%">
+</p>
+
+---
+
+## 🧠 Algorithms
+
+| Algorithm | Task | Description |
+|---|---|---|
+| 📈 **Linear Regression** | Regression | Numeric-feature regression using gradient descent |
+| 🔀 **Logistic Regression** | Binary classification | Classification using logistic probabilities |
+| 📍 **KNN** | Classification | Numeric-feature classification using scaled Euclidean distance |
+| 🌳 **Decision Tree** | Classification | Categorical splits and numeric thresholds, selected by information gain |
+| 🕸️ **Neural Network** | Binary classification | One hidden ReLU layer |
+
+> [!NOTE]
+> - Logistic Regression and the Neural Network currently require **exactly two** target classes.
+> - KNN and the Decision Tree can classify **more than two** classes.
+> - Linear Regression is the **only** regression model.
+
+---
+
+## 🛠️ Technologies
+
+`Python` · `NumPy` · `pandas` · `Matplotlib` · `Seaborn` · `Streamlit`
+
+---
+
+## 🗂️ Project Structure
 
 ```text
 ML_Implementation/
@@ -39,15 +119,17 @@ ML_Implementation/
 |-- evaluation/             # Regression and classification metrics
 |-- tests/                  # Algorithm, metric, and dashboard tests
 |-- visualizations/         # Plot functions and visualization tests
+|-- assets/                 # README screenshots
 |-- app.py                  # Streamlit dashboard
 |-- requirements.txt
 `-- README.md
 ```
 
-## Installation
+---
 
-From the project directory, create and activate a virtual environment, then
-install the listed dependencies:
+## ⚙️ Installation
+
+From the project directory, create and activate a virtual environment, then install the dependencies:
 
 ```powershell
 py -m venv .venv
@@ -56,24 +138,42 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-If PowerShell blocks activation, run the commands using
-`.venv\Scripts\python.exe` instead of activating the environment.
+> [!TIP]
+> If PowerShell blocks activation, run the commands using `.venv\Scripts\python.exe` instead of activating the environment.
 
-## Launch the dashboard
+---
+
+## 🚀 Launch the Dashboard
 
 ```powershell
 streamlit run app.py
 ```
 
-Upload a CSV, choose a target and one or more features, select the task and
-algorithm, set the test-set percentage, and choose **Train and evaluate**.
-Features used by all algorithms except the decision tree must be numeric.
+Then open **http://localhost:8501** and:
 
-## Tests
+1. 📂 **Upload** a CSV file
+2. 🎯 **Choose** a target and one or more features
+3. 🧮 **Select** the task and algorithm
+4. ✂️ **Set** the test-set percentage
+5. ▶️ Click **Train and evaluate**
 
-Run all algorithm, metric, dashboard, and visualization tests from the project
-root:
+> [!IMPORTANT]
+> Features used by all algorithms **except the Decision Tree** must be numeric.
+
+---
+
+## ✅ Tests
+
+Run all algorithm, metric, dashboard, and visualization tests from the project root:
 
 ```powershell
 python -m unittest discover -v
 ```
+
+---
+
+<div align="center">
+
+⭐ If you find this project useful, consider giving it a star!
+
+</div>
