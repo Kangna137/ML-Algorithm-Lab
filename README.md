@@ -77,7 +77,3 @@ root:
 ```powershell
 python -m unittest discover -v
 ```
-
-## Dashboard screenshot
-
-Add a screenshot of the running dashboard here before publishing the project.
