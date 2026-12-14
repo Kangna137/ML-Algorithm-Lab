@@ -1,5 +1,7 @@
 # 🧪 ML Algorithm Lab
 
+![Python checks](https://github.com/Kangna137/ML-Algorithm-Lab/actions/workflows/python-checks.yml/badge.svg)
+
 **An educational machine-learning project featuring five algorithms implemented from scratch with NumPy, supported by an interactive Streamlit dashboard for dataset exploration, training, evaluation, and visualization.**
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=flat-square&logo=python&logoColor=white)
