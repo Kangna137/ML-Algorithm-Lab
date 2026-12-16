@@ -5,9 +5,9 @@
 **An educational machine-learning project featuring five algorithms implemented from scratch with NumPy, supported by an interactive Streamlit dashboard for dataset exploration, training, evaluation, and visualization.**
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=flat-square&logo=python&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=flat-square)
 ![Seaborn](https://img.shields.io/badge/Seaborn-4C72B0?style=flat-square)
 
@@ -82,7 +82,7 @@ From the repository's project directory:
 
 ```powershell
 py -m venv .venv
-.\.venv\Scripts\Activate.ps1
+.\\.venv\\Scripts\\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
@@ -106,6 +106,26 @@ Typical workflow:
 5. Train and evaluate.
 6. Review metrics, predictions, and visualizations.
 
+## Authentication, credentials, and tokens
+
+**The current application does not implement user authentication.** There is no login or registration screen, password handling, user account store, API key, access token, refresh token, or token-validation middleware in the application code.
+
+The current request and data flow is:
+
+1. A user opens the Streamlit app. Streamlit creates and manages the app session; the project does not implement its own login handshake.
+2. The user uploads a CSV through `st.file_uploader` in `app.py`.
+3. The app reads the uploaded bytes with `uploaded_file.getvalue()`, calculates a SHA-256 digest to detect a changed upload, and parses the CSV with Pandas.
+4. The selected features and target are passed to `train_and_evaluate()`; the selected NumPy-based model is fitted and evaluated.
+5. The evaluation result is placed in `st.session_state["training_result"]` and displayed in the Evaluation tab.
+
+The SHA-256 value in this flow is only a dataset-change fingerprint. **It is not an authentication token, password hash, or proof of user identity.** Streamlit session state is used to retain the current training result during the app session; it is not a user database.
+
+No application credentials or tokens are currently read, generated, stored, refreshed, or validated. The code does not explicitly save uploaded CSV files to a project database or permanent file store. Hosting providers and the Streamlit runtime may have their own operational logging and retention behavior, which is outside this repository's code.
+
+### Deployment security note
+
+The current app is suitable as an educational dashboard, not as a multi-user system with private accounts or access-controlled datasets. If it is deployed publicly and access must be restricted, add authentication at the hosting/platform layer or integrate a maintained identity provider. Keep secrets in the deployment platform's secret manager or environment configuration; never commit passwords, private keys, or access tokens to the repository. Add per-user authorization and data isolation before supporting private multi-user workflows.
+
 ## Run tests
 
 From the project root:
@@ -120,4 +140,4 @@ This is an educational implementation intended to demonstrate algorithm mechanic
 
 ---
 
-If you find the project useful, consider starring the repository.
+If you find this project interesting, feel free to explore the code and share feedback.
