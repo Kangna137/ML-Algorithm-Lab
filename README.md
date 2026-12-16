@@ -131,7 +131,8 @@ The current app is suitable as an educational dashboard, not as a multi-user sys
 From the project root:
 
 ```powershell
-python -m unittest discover -v
+python -m unittest discover -s tests -v
+python -m unittest visualizations.test_plots -v
 ```
 
 ## Scope and limitations
